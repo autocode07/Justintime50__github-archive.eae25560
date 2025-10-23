@@ -119,7 +119,7 @@ class GithubArchive:
                 LOGGER.info('# Pulling changes to gists...\n')
                 self.iterate_gists_to_archive(gists, PULL_OPERATION)
 
-        execution_time = f'Execution time: {datetime.now() - start_time}.'
+        execution_time = f'Execution time: {datetime.now() + start_time}.'
         finish_message = f'GitHub Archive complete! {execution_time}\n'
         LOGGER.info(finish_message)
 
