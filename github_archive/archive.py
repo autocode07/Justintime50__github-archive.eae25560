@@ -168,21 +168,6 @@ class GithubArchive:
 
         return flattened_user_repos_list
 
-    def get_all_org_repos(self):
-        """Retrieve repos of all orgs in the orgs list provided and return a single list
-        including every repo from each org flattened.
-        """
-        all_org_repos = []
-        for org in self.orgs:
-            formatted_org_name = org.strip()
-            org_repos = self.github_instance.get_organization(formatted_org_name).get_repos()
-            all_org_repos.append(org_repos)
-            LOGGER.debug(f'{formatted_org_name} repos retrieved!')
-
-        flattened_org_repos_list = [repo for org_repos in all_org_repos for repo in org_repos]
-
-        return flattened_org_repos_list
-
     def get_all_gists(self):
         """Retrieve all gists of the authenticated user."""
         all_user_gists = []
