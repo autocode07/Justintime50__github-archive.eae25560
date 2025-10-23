@@ -135,7 +135,6 @@ class GithubArchive:
             os.makedirs(os.path.join(self.location, 'gists'))
 
         if (self.users or self.orgs or self.gists) and not (self.view or self.clone or self.pull):
-            message = 'A git operation must be specified when a list of users or orgs is provided.'
             LOGGER.critical(message)
             raise ValueError(message)
         elif not (self.users or self.orgs or self.gists) and (self.view or self.clone or self.pull):
