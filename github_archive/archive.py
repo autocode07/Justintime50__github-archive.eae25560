@@ -200,32 +200,6 @@ class GithubArchive:
         """Iterate over each repository and start a thread if it can be archived."""
         thread_limiter = BoundedSemaphore(self.threads)
         thread_list = []
-
-        for repo in repos:
-            repo_owner_username = repo.owner.login.lower()
-            # We check the owner name here to ensure that we only iterate
-            # through the user's personal repos which will exclude orgs.
-            #
-            # This is important because PyGithub will include a user's org repos
-            # in the list of repos for an authenticated user out of the box.
-            #
-            # Instead, the user can pass the "--clone_orgs" or "--pull_orgs"
-            # flags to allow for more granular control over which repos they get.
-            if self.token and repo_owner_username != self.authenticated_username and context == PERSONAL_CONTEXT:
-                continue
-            else:
-                repo_path = os.path.join(self.location, 'repos', repo_owner_username, repo.name)
-                repo_thread = Thread(
-                    target=self.archive_repo,
-                    args=(
-                        thread_limiter,
-                        repo,
-                        repo_path,
-                        operation,
-                    ),
-                )
-                thread_list.append(repo_thread)
-                repo_thread.start()
         for thread in thread_list:
             thread.join()
 
